@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Tailwind Output -->
+    <link rel="stylesheet" href="./css/output.css">
+
+    <title>Notes App</title>
+</head>
+
+
+<body class="bg-[#faf7ff] min-h-screen"> 
+
+    <main class="container mx-auto px-5 py-10">
+
+        <!-- Header -->
+
+        <header class="bg-white rounded-3xl shadow-lg p-6 flex flex-col md:flex-row justify-between items-center gap-5 border border-purple-100">
+
+            <div class="flex items-center gap-4">
+
+                <div class="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center">
+                    <i class="fa-solid fa-note-sticky text-3xl text-purple-600"></i>
+                </div>
+
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">
+                        My Notes
+                    </h1>
+                    <p class="text-gray-500 mt-1">
+                        Save your thoughts and ideas 
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="bg-purple-50 px-6 py-3 rounded-2xl text-center">
+
+                <p class="text-sm text-gray-500">
+                    Total Notes
+                </p>
+
+                <span id="notesCount" class="text-3xl font-bold text-purple-600">
+                    0
+                </span>
+            </div>
+        </header>
+
+
+
+        <!-- Add Note Section -->
+
+        <section class="bg-white mt-8 rounded-3xl shadow-lg p-6 border border-purple-100">
+
+
+            <textarea id="noteInput" placeholder="Write your note here..."
+            class="w-full h-40 resize-none rounded-2xl border border-purple-200 
+            focus:ring-2 focus:ring-purple-300 outline-none p-5 text-gray-700">
+            </textarea>
+
+
+            <div class="flex justify-end mt-5">
+
+                <button id="addBtn" class="bg-purple-600 hover:bg-purple-700 transition 
+                text-white px-8 py-3 rounded-xl font-semibold shadow-md">
+
+                    <i class="fa-solid fa-plus mr-2"></i>
+                    Add Note
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Search & Delete -->
+        <section  class="mt-8 flex flex-col md:flex-row gap-4">
+
+            <div class="relative flex-1">
+
+                <i class="fa-solid fa-search absolute left-4 top-4 text-purple-400"></i>
+
+                <input id="searchInput" type="text" placeholder="Search notes..."
+                class="w-full bg-white rounded-2xl py-3 pl-12 pr-5 
+                border border-purple-100 outline-none
+                focus:ring-2 focus:ring-purple-300">
+            </div>
+
+            <button id="deleteAllBtn" class="bg-red-100 hover:bg-red-200 text-red-600 px-6 py-3 rounded-2xl font-semibold transition">
+                <i class="fa-solid fa-trash mr-2"></i>
+                Delete All
+            </button>
+        </section>
+
+
+
+        <!-- Notes Title -->
+        <div class="flex items-center justify-between mt-10 mb-5">
+            <h2 class="text-2xl font-bold text-gray-800">
+                Your Notes
+            </h2>
+
+        </div>
+
+
+        <!-- Notes Container -->
+
+        <section id="notesContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+
+
+        <!-- Empty State -->
+
+        <section id="emptyState" class="text-center mt-16">
+            <div class="w-24 h-24 mx-auto rounded-full bg-purple-100 flex items-center justify-center">
+
+                <i 
+                class="fa-regular fa-note-sticky text-5xl text-purple-500">
+                </i>
+
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-700 mt-5">
+
+                No Notes Yet
+
+            </h3>
+
+            <p class="text-gray-500 mt-2">
+
+                Create your first note and keep your ideas safe.
+
+            </p>
+
+        </section>
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="./script.js"></script>
+
+</body>
+
+</html>
